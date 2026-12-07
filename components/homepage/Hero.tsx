@@ -26,7 +26,7 @@ export function Hero({ isAuthed }: Props) {
           <br />
           Your tools shouldn&rsquo;t be.
         </h1>
-        <p className="mt-6 max-w-2xl mx-auto text-[16px] leading-6 text-text-secondary">
+        <p className="mt-6 max-w-2xl mx-auto text-[16px] leading-6 text-text-dark">
           Stop applying blind. JobPilot finds the jobs, researches the companies,
           and gives you everything you need to stand out.
         </p>

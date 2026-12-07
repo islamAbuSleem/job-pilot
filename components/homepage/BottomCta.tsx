@@ -26,7 +26,7 @@ export function BottomCta({ isAuthed }: Props) {
           <br />
           lot less overwhelming
         </h2>
-        <p className="mt-4 text-[16px] text-text-secondary">
+        <p className="mt-4 text-[16px] text-text-dark">
           Set up your profile, upload your resume, and start finding matches in
           minutes.
         </p>
