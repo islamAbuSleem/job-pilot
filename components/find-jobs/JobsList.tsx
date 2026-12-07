@@ -117,7 +117,7 @@ export function JobsList({
               >
                 <Link
                   href={`/find-jobs/${job.id}`}
-                  className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)] gap-4 items-center px-6 py-4 focus:outline-none focus-visible:bg-surface-secondary"
+                  className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)] gap-4 items-center px-6 py-4 focus-visible:bg-surface-secondary"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <CompanyMark name={job.company} />

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import { Lock, Sparkles } from "lucide-react";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 
 type Props = {
@@ -35,8 +35,13 @@ export function Navbar({ isAuthed, activePath }: Props) {
 
         <ul className="hidden md:flex items-center gap-8">
           <li>
-            <Link href="/dashboard" className={linkClass(activePath === "/dashboard")}>
+            <Link
+              href={isAuthed ? "/dashboard" : "/login?next=/dashboard"}
+              aria-label={isAuthed ? undefined : "Dashboard (sign in required)"}
+              className={`${linkClass(activePath === "/dashboard")} inline-flex items-center gap-1`}
+            >
               Dashboard
+              {isAuthed ? null : <Lock className="w-3.5 h-3.5" aria-hidden />}
             </Link>
           </li>
           <li>
@@ -45,8 +50,13 @@ export function Navbar({ isAuthed, activePath }: Props) {
             </Link>
           </li>
           <li>
-            <Link href="/profile" className={linkClass(activePath === "/profile")}>
+            <Link
+              href={isAuthed ? "/profile" : "/login?next=/profile"}
+              aria-label={isAuthed ? undefined : "Profile (sign in required)"}
+              className={`${linkClass(activePath === "/profile")} inline-flex items-center gap-1`}
+            >
               Profile
+              {isAuthed ? null : <Lock className="w-3.5 h-3.5" aria-hidden />}
             </Link>
           </li>
         </ul>

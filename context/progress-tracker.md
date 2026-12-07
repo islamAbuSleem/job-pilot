@@ -7,7 +7,7 @@ Update this file after every completed feature. Any AI agent reading this should
 ## Current Status
 
 **Phase:** 5 — Dashboard
-**Last completed:** Mobile navigation, hero button stacking, and responsive dashboard preview (task 02)
+**Last completed:** Guest experience and login flow polish (task 03)
 **Next:** Live-verify token refresh in browser (expiry repro — see Decisions)
 
 ---
@@ -279,6 +279,16 @@ Update this file after every completed feature. Any AI agent reading this should
 - Hero buttons stack full width below 480px (`min-[480px]:flex-row`) with `whitespace-nowrap` single-line labels; footer link list wraps instead of overflowing.
 - `DashboardPreview` now uses `getImageProps` + `<picture>` art direction: desktop keeps `dashboard-demo.png` (4788×2416) with `sizes`, mobile gets a generated `dashboard-stats-mobile.png` (768×1416) cropped from the stats-row cards so the preview is readable instead of a tiny full dashboard.
 - Verified at 360/390/768px in the browser: no horizontal scroll, hamburger 44×44 visible under `md`, hero buttons stacked under 480 and side by side at 768, mobile/desktop preview sources switch correctly, Enter opens the menu, Escape closes it and restores focus.
+- `npm run lint` 0 errors (3 pre-existing unused-variable warnings); `npx tsc --noEmit` and `npm run build` clean.
+
+### Task 03 — Guest Experience + Login Flow
+- Login page now derives a notice from the sanitized `next` param: "Sign in to open Find Jobs" / Dashboard / Profile (first path segment, humanized fallback). Unsafe values (`//evil.com`, backslashes, whitespace) show no notice and are not forwarded.
+- Navbar guest state: Dashboard and Profile link directly to `/login?next=...`, show a small `Lock` icon, and get a descriptive `aria-label`. Authed users see the normal links. Find Jobs still relies on the proxy redirect, which keeps `next`.
+- Hero and bottom CTA "Find Your First Match" point guests at `/login?next=/find-jobs` directly (authed users go to `/find-jobs`).
+- Login page additions: three value bullets under the title (matched jobs, company research, tracked applications), a "Back to home" link above the card, and the existing legal footer.
+- `OAuthButtons` pending state now shows a `Loader2` spinner, "Redirecting...", `aria-busy`, and disables both providers; failures/cancellations render a `role="alert"` message. Verified by clicking a provider offline: alert appears and buttons re-enable.
+- `app/api/auth/callback/route.ts` preserves the sanitized `next` on every error redirect (oauth_failed / missing_verifier / exchange_failed) so a retry still returns to the intended page.
+- Focus rings: global `:focus-visible` baseline in `globals.css` (`outline: 2px solid var(--color-accent); outline-offset: 2px`) for links, buttons, `[role="button"]`, and summaries; removed the `focus:outline-none` on Find Jobs rows so they get it too. Verified with real Tab presses (link and OAuth button both show a 2px accent ring).
 - `npm run lint` 0 errors (3 pre-existing unused-variable warnings); `npx tsc --noEmit` and `npm run build` clean.
 
 ## Notes

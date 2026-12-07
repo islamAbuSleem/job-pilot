@@ -7,7 +7,7 @@ type Props = {
 
 export function Hero({ isAuthed }: Props) {
   const primaryHref = isAuthed ? "/dashboard" : "/login";
-  const secondaryHref = "/find-jobs";
+  const secondaryHref = isAuthed ? "/find-jobs" : "/login?next=/find-jobs";
 
   return (
     <section className="relative overflow-hidden">

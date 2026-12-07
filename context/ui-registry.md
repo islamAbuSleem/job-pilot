@@ -31,12 +31,14 @@ After building any component — update this file with the component name, file 
 - Accepts `isAuthed: boolean` prop. When true, CTA label changes to "Open dashboard" and href becomes `/dashboard`.
 - Accepts `activePath?: string` prop (Feature 09). When provided and matching `/dashboard`, `/find-jobs`, or `/profile`, that link gets the active style. Pass it from each page that uses the Navbar; falls back to all-inactive when omitted.
 - Below `md`, the link list and CTA are hidden (`hidden md:flex` / `hidden md:inline-flex`) and `MobileMenu` renders instead.
+- Guest state: Dashboard and Profile links point straight at `/login?next=/dashboard` and `/login?next=/profile`, get a small `Lock` icon (`w-3.5 h-3.5`, `aria-hidden`), and an `aria-label` like "Dashboard (sign in required)". Authed users see the normal links. Find Jobs keeps its normal href; the proxy redirects guests to login with `next`.
 
 #### `MobileMenu` — `components/layout/MobileMenu.tsx`
 - Client component (`"use client"`) rendered inside `Navbar`; receives `isAuthed` and `activePath`.
-- Hamburger button → `inline-flex h-11 w-11 items-center justify-center rounded-md text-text-dark hover:bg-surface-secondary focus-visible:ring-1 focus-visible:ring-accent md:hidden`, with `aria-label`, `aria-expanded`, `aria-controls="mobile-navigation"`. `Menu` icon closed, `X` open (lucide).
+- Hamburger button → `inline-flex h-11 w-11 items-center justify-center rounded-md text-text-dark hover:bg-surface-secondary md:hidden`, with `aria-label`, `aria-expanded`, `aria-controls="mobile-navigation"`. `Menu` icon closed, `X` open (lucide).
 - Panel → `absolute inset-x-0 top-16 z-20 overflow-hidden border-b border-border bg-surface transition-[max-height,opacity] duration-200 ease-out md:hidden`, open `max-h-96 opacity-100`, closed `max-h-0 opacity-0`, `inert` when closed.
 - Links → `flex min-h-11 items-center rounded-md px-3 text-[14px] font-medium`; active `bg-accent-muted text-accent`, otherwise `text-text-dark hover:bg-surface-secondary hover:text-accent`. Includes Dashboard, Find Jobs, Profile, plus a full-width accent CTA (Start for free / Open dashboard).
+- Guests: Dashboard and Profile link to `/login?next=...`, show a `Lock` (`ml-1.5 h-3.5 w-3.5`), and get a "(sign in required)" `aria-label`.
 - Closes on link click, on route change (render-phase `pathname` comparison), and on `Escape` (returns focus to the button).
 
 #### `Footer` — `components/layout/Footer.tsx`
@@ -459,17 +461,20 @@ Last updated: 2026-09-02
 #### `OAuthButtons` — `components/auth/OAuthButtons.tsx`
 - Client Component (`"use client"`) — invokes the `initiateOAuth` Server Action.
 - Each button → `w-full inline-flex items-center justify-center gap-3 rounded-md border border-border bg-surface px-4 py-2.5 text-[14px] font-medium text-text-primary hover:bg-surface-secondary disabled:opacity-60 disabled:cursor-not-allowed transition-colors`
-- Renders provider icon on the left + label on the right. Pending state shows "Redirecting..." and disables both buttons.
-- Accepts `nextPath?: string` and forwards it to `initiateOAuth(provider, nextPath)`. The Server Action persists it (after sanitization) in the `insforge_post_auth_redirect` cookie so the callback can return the user to the page they originally tried to visit.
+- Renders provider icon on the left + label on the right. Pending state swaps the icon for `Loader2` (`animate-spin`), shows "Redirecting...", sets `aria-busy`, and disables both buttons.
+- Failure or cancellation shows a `role="alert"` banner ("Sign-in failed. Please try again.") and re-enables the buttons.
+- Accepts `nextPath?: string` and forwards it to `initiateOAuth(provider, nextPath)`. The Server Action persists it (after sanitization) in the `insforge_post_auth_redirect` cookie so the callback can return the user to the page they originally tried to visit. The callback keeps `next` on error redirects too.
 
 #### `LoginPage` — `app/(auth)/login/page.tsx`
-- Server Component reading `searchParams: { error?, next? }`.
-- Layout: minimal header (logo only) + centered card.
+- Server Component reading `searchParams: { error?, next? }`; `next` goes through `sanitizeNextPath` before use.
+- Layout: minimal header (logo only) + a `Back to home` link (`ArrowLeft`, `mb-4`) above the centered card.
 - Card → `w-full max-w-md bg-surface border border-border rounded-2xl p-8 shadow-[0px_1px_3px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]`
 - Heading → `text-[24px] font-semibold leading-8 text-text-primary`
 - Subhead → `mt-2 text-[14px] leading-5 text-text-secondary`
+- Value bullets under the title → centered `w-fit` list, `Check` icon in accent + `text-[13px] leading-5 text-text-secondary`: matched jobs, company research, tracked applications.
 - Error banner (only when `error` is present) → `mt-6 rounded-md border border-border bg-surface-secondary px-3 py-2 text-[13px] text-error`
 - Error messages map (oauth_failed / missing_verifier / exchange_failed) is defined in the page; add to it if a new error is introduced.
+- Next notice (only when a safe `next` is present, above the OAuth buttons) → `flex items-start gap-2 rounded-md border border-border bg-accent-muted px-3 py-2 text-[13px] leading-5 text-text-secondary` with a `Lock` icon; text is `Sign in to open {label}` where the label comes from the first path segment (Dashboard / Find Jobs / Profile, humanized fallback).
 - Footer legal text → `mt-8 text-center text-[12px] leading-4 text-text-muted` with accent-colored inline links to `/terms` and `/privacy`.
 
 ### Legal
@@ -863,3 +868,6 @@ Always `mx-auto max-w-[1440px] px-8` with vertical spacing `py-16` (section) or 
 
 ### Feature Card (inside two-column section)
 `bg-surface border border-border rounded-2xl p-6` with `text-[16px] font-semibold` title and `text-[14px] leading-5 text-text-secondary` body.
+
+### Focus Ring
+Global baseline in `globals.css` for `a`, `button`, `[role="button"]`, and `summary` on `:focus-visible`: `outline: 2px solid var(--color-accent); outline-offset: 2px;`. Inputs keep their own `focus:ring-1 focus:ring-accent` treatment. Don't add `focus:outline-none` to interactive elements unless a replacement ring is provided.
