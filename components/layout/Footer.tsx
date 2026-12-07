@@ -19,7 +19,7 @@ export function Footer() {
           </span>
         </Link>
 
-        <ul className="flex items-center gap-6">
+        <ul className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
           <li>
             <Link
               href="/find-jobs"
