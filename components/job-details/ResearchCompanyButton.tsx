@@ -70,7 +70,7 @@ export function ResearchCompanyButton({ jobId, company }: Props) {
         ) : (
           <Search className="w-4 h-4" aria-hidden />
         )}
-        {isResearching ? "Researching…" : "Research Company"}
+        {isResearching ? "Researching…" : error ? "Try again" : "Research Company"}
       </button>
       {error ? (
         <p role="alert" className="text-[13px] leading-5 text-error sm:text-right">

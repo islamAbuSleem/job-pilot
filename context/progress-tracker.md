@@ -7,7 +7,7 @@ Update this file after every completed feature. Any AI agent reading this should
 ## Current Status
 
 **Phase:** 5 — Dashboard
-**Last completed:** Landing page trust, SEO, How it works, and contrast polish (task 04)
+**Last completed:** Signed-in app states audit: loading, empty, error/retry, responsive cards, profile dirty state (task 05)
 **Next:** Live-verify token refresh in browser (expiry repro — see Decisions)
 
 ---
@@ -301,6 +301,15 @@ Update this file after every completed feature. Any AI agent reading this should
 - Contrast: gray body text on the landing page uses `text-secondary` (#6a7282 → 4.52:1 on background, 4.84:1 on white, passes AA). Hero and bottom-CTA subheads moved from `text-secondary` to `text-dark` (#364153 → 7.5:1) because the pastel gradient backdrop dropped secondary below 4.5. `text-muted` (#99a1af, 2.43–2.60:1) is not used on the landing page.
 - Verified in the browser at 360/390/768: no horizontal scroll, badge visible, 3 steps with 1/3 columns at the breakpoint. Metadata and reduced-motion rules confirmed in the served HTML/CSS.
 - `npm run lint` 0 errors (3 pre-existing unused-variable warnings); `npx tsc --noEmit` and `npm run build` clean.
+
+### Task 05 — Signed-in App States
+- Added route loading skeletons for Find Jobs, Dashboard, and Profile (`components/states/Skeleton.tsx` + `loading.tsx` per route), shaped like the real pages.
+- Added `app/find-jobs/error.tsx` and `app/dashboard/error.tsx` with a shared `RouteError` card and a Retry button (`reset()`). Profile and job details already had error boundaries with "Try again". The Find Jobs and Dashboard server pages now rethrow fetch failures instead of silently rendering zeros/empty lists.
+- Find Jobs: search title/location persist in the URL (`searchTitle`/`searchLocation`), inputs validate required title + 100-char max, the submit button was already disabled while loading, and the error banner now offers Retry. Result count already existed ("Showing X to Y of Z results").
+- Find Jobs cards: responsive stacked cards below `md`, header hidden on mobile, match score exposed as `Match score N%` (was already visible as text), 44px bookmark Save (browser-local; there is no saved-jobs table) and external Apply action, plus actionable empty states.
+- Profile: unsaved-changes indicator + `beforeunload` warning, transient save confirmation (`role="status"`, 4s), 44px resume action buttons. Resume filename, 5MB limit, and PDF-only errors already existed.
+- Dashboard empty states already existed for stats/activity/charts; added "Find jobs"/"Run a search" CTAs to Recent Activity and Jobs Found Over Time.
+- Not present in this codebase: "paste a job link" (the agent only accepts title/location) and cover-letter generation (no UI or API). Documented instead of faking them.
 
 ## Notes
 

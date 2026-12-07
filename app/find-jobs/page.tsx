@@ -35,6 +35,8 @@ type SearchParams = {
   filter?: string | string[];
   sort?: string | string[];
   q?: string | string[];
+  searchTitle?: string | string[];
+  searchLocation?: string | string[];
 };
 
 export default async function FindJobsPage({
@@ -51,6 +53,12 @@ export default async function FindJobsPage({
   const filter = parseFilter(params.filter);
   const sort = parseSort(params.sort);
   const query = typeof params.q === "string" ? params.q.trim() : "";
+  const searchTitle =
+    typeof params.searchTitle === "string" ? params.searchTitle.trim() : "";
+  const searchLocation =
+    typeof params.searchLocation === "string"
+      ? params.searchLocation.trim()
+      : "";
 
   let result: ListJobsResult = { rows: [], total: 0 };
 
@@ -92,8 +100,9 @@ export default async function FindJobsPage({
       if (error) throw new Error(error.message);
       result = { rows: (data as JobRow[]) ?? [], total: count ?? 0 };
     }
-  } catch {
-    /* leave result empty */
+  } catch (error) {
+    console.error("[find-jobs] failed to load jobs", error);
+    throw error;
   }
 
   const pageCount = Math.max(1, Math.ceil(result.total / pageSize));
@@ -109,6 +118,8 @@ export default async function FindJobsPage({
     matchScore: typeof r.match_score === "number" ? r.match_score : 50,
     salary: typeof r.salary === "string" ? r.salary : "",
     dateFound: typeof r.found_at === "string" ? formatRelative(r.found_at) : "",
+    applyUrl:
+      typeof r.external_apply_url === "string" ? r.external_apply_url : "",
   }));
 
   return (
@@ -118,7 +129,10 @@ export default async function FindJobsPage({
       <main className="flex-1 w-full">
         <div className="mx-auto max-w-[1440px] px-8 py-12">
           <div className="flex flex-col gap-6">
-            <SearchControls />
+            <SearchControls
+              defaultTitle={searchTitle || "Frontend Engineer"}
+              defaultLocation={searchLocation}
+            />
             <JobsList
               jobs={jobs}
               total={result.total}

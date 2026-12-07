@@ -125,7 +125,7 @@ export function ResumeCard({ file, onFileChange, existingUrl, canDelete, isDelet
                 {file.name}
               </p>
               <p className="text-[12px] leading-4 text-text-muted">
-                {formatBytes(file.size)} · Ready to upload on Save
+                {formatBytes(file.size)} · PDF · Ready to upload on Save
               </p>
             </div>
           </div>
@@ -133,7 +133,7 @@ export function ResumeCard({ file, onFileChange, existingUrl, canDelete, isDelet
             type="button"
             onClick={clear}
             aria-label="Remove file"
-            className="inline-flex items-center justify-center rounded-md p-1.5 text-text-muted hover:text-text-primary hover:bg-surface transition-colors"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-text-muted hover:text-text-primary hover:bg-surface transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -155,7 +155,7 @@ export function ResumeCard({ file, onFileChange, existingUrl, canDelete, isDelet
               type="button"
               onClick={handleDownload}
               aria-label="Download resume"
-              className="inline-flex items-center gap-1.5 rounded-md p-1.5 text-text-muted hover:text-accent hover:bg-accent-light transition-colors"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-muted hover:text-accent hover:bg-accent-light transition-colors"
             >
               <Download className="w-4 h-4" />
             </button>
@@ -166,7 +166,7 @@ export function ResumeCard({ file, onFileChange, existingUrl, canDelete, isDelet
               onClick={onDelete}
               disabled={isDeleting}
               aria-label="Remove saved resume"
-              className="inline-flex items-center gap-1.5 rounded-md p-1.5 text-text-muted hover:text-error hover:bg-error-light disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-2 text-text-muted hover:text-error hover:bg-error-light disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
             >
               {isDeleting ? (
                 <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
@@ -203,7 +203,7 @@ export function ResumeCard({ file, onFileChange, existingUrl, canDelete, isDelet
           <button
             type="button"
             onClick={open}
-            className="mt-3 inline-flex items-center rounded-md border border-border bg-surface px-4 py-2 text-[14px] font-medium leading-5 text-text-primary hover:bg-surface-secondary transition-colors"
+            className="mt-3 inline-flex min-h-11 items-center rounded-md border border-border bg-surface px-4 text-[14px] font-medium leading-5 text-text-primary hover:bg-surface-secondary transition-colors"
           >
             Select Resume
           </button>
@@ -228,7 +228,7 @@ export function ResumeCard({ file, onFileChange, existingUrl, canDelete, isDelet
             <button
               type="button"
               onClick={handleExtract}
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-[14px] font-medium leading-5 text-text-primary hover:bg-surface-secondary transition-colors"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface px-4 text-[14px] font-medium leading-5 text-text-primary hover:bg-surface-secondary transition-colors"
             >
               <Sparkles className="w-4 h-4" />
               Extract from Resume
@@ -256,7 +256,7 @@ export function ResumeCard({ file, onFileChange, existingUrl, canDelete, isDelet
               type="button"
               onClick={onGenerate}
               disabled={!onGenerate}
-              className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-[14px] font-medium leading-5 text-accent-foreground hover:bg-accent-dark transition-colors"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md bg-accent px-4 text-[14px] font-medium leading-5 text-accent-foreground hover:bg-accent-dark transition-colors"
             >
               <FileText className="w-4 h-4" />
               Generate Resume from Profile

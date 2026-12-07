@@ -878,3 +878,10 @@ Always `mx-auto max-w-[1440px] px-8` with vertical spacing `py-16` (section) or 
 
 ### Focus Ring
 Global baseline in `globals.css` for `a`, `button`, `[role="button"]`, and `summary` on `:focus-visible`: `outline: 2px solid var(--color-accent); outline-offset: 2px;`. Inputs keep their own `focus:ring-1 focus:ring-accent` treatment. Don't add `focus:outline-none` to interactive elements unless a replacement ring is provided.
+
+### App States (task 05)
+- Loading skeletons: `components/states/Skeleton.tsx` (`animate-pulse rounded-md bg-border-light`) composed into `app/find-jobs/loading.tsx`, `app/dashboard/loading.tsx`, and `app/profile/loading.tsx`, each mirroring the page's real layout (nav/footer shell included).
+- Route errors: `components/states/RouteError.tsx` (client) renders the standard error card with a 44px "Retry" button wired to Next's `reset()`. Used by `app/find-jobs/error.tsx` and `app/dashboard/error.tsx`; `app/profile/error.tsx` and `app/find-jobs/[id]/error.tsx` already had the same pattern with "Try again".
+- Find Jobs list: rows are stacked cards below `md` (`flex flex-col` fields + actions) and a 6-column grid at `md+`; header row is `hidden md:grid`. Match score is a `role="img"` with `aria-label="Match score N%"`. Actions are a 44×44 bookmark (browser-local saved state via `useSyncExternalStore` on localStorage) and an external Apply link (or View). Empty states offer "Search for jobs" (anchor to the form) or "Clear filters".
+- Find Jobs search: title/location are kept in the URL (`searchTitle`, `searchLocation`), validated (required title, 100-char max), the submit button is disabled while searching, and failures show a Retry button.
+- Profile: unsaved-changes tracking compares the form against the last saved snapshot (plus a selected resume file), warns via `beforeunload`, and shows "You have unsaved changes." next to the Save button. Success messages are transient (4s auto-dismiss) with `role="status"`.

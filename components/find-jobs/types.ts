@@ -5,4 +5,5 @@ export type Job = {
   matchScore: number;
   salary: string;
   dateFound: string;
+  applyUrl: string;
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import {
   Education,
   type EducationData,
@@ -76,9 +76,32 @@ const DEFAULT_DATA: FormData = {
 export function ProfileForm({ initialData, resumeFile, onResumeFileChange, onCompletionChange, onSaved }: Props) {
   const [data, setData] = useState<FormData>(initialData ?? DEFAULT_DATA);
   const [syncedInitialData, setSyncedInitialData] = useState(initialData);
+  const [savedSnapshot, setSavedSnapshot] = useState(() =>
+    JSON.stringify(initialData ?? DEFAULT_DATA),
+  );
   const [isPending, startTransition] = useTransition();
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  const isDirty = JSON.stringify(data) !== savedSnapshot || Boolean(resumeFile);
+
+  useEffect(() => {
+    if (!isDirty) return;
+
+    function handleBeforeUnload(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [isDirty]);
+
+  useEffect(() => {
+    if (message?.type !== "success") return;
+    const timer = window.setTimeout(() => setMessage(null), 4000);
+    return () => window.clearTimeout(timer);
+  }, [message]);
 
   // Sync with parent when `initialData` changes — e.g. after the user clicks
   // "Extract from Resume" and ProfileEditor.setFormData(mapped) runs. Without
@@ -139,6 +162,7 @@ export function ProfileForm({ initialData, resumeFile, onResumeFileChange, onCom
 
       const result = await saveProfile(fd);
       if (result.success) {
+        setSavedSnapshot(JSON.stringify(data));
         setMessage({ type: "success", text: result.isComplete ? "Profile saved — complete!" : `Profile saved — ${result.percentage}% complete` });
         if (resumeFile && !result.resumeUploaded) onResumeFileChange(null);
         onSaved?.({
@@ -209,10 +233,19 @@ export function ProfileForm({ initialData, resumeFile, onResumeFileChange, onCom
       <div className="mt-8 border-t border-border pt-6">
         {message && (
           <div
-            role="alert"
-            className={`mb-4 rounded-md border px-3 py-2 text-[13px] ${message.type === "success" ? "border-success-light bg-success-lightest text-success" : "border-border bg-surface-secondary text-error"}`}
+            role={message.type === "success" ? "status" : "alert"}
+            aria-live={message.type === "success" ? "polite" : undefined}
+            className={`mb-4 flex items-start gap-2 rounded-md border px-3 py-2 text-[13px] ${message.type === "success" ? "border-success-light bg-success-lightest text-success-foreground" : "border-border bg-surface-secondary text-error"}`}
           >
-            {message.text}
+            <span className="flex-1">{message.text}</span>
+            <button
+              type="button"
+              onClick={() => setMessage(null)}
+              aria-label="Dismiss message"
+              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-current hover:bg-surface transition-colors"
+            >
+              &times;
+            </button>
           </div>
         )}
         {Object.keys(fieldErrors).length > 0 && (
@@ -222,11 +255,14 @@ export function ProfileForm({ initialData, resumeFile, onResumeFileChange, onCom
             ))}
           </div>
         )}
+        <p className="mb-2 text-[12px] leading-4 text-text-secondary" aria-live="polite">
+          {isDirty ? "You have unsaved changes." : "All changes saved."}
+        </p>
         <button
           type="button"
           onClick={handleSave}
           disabled={isPending}
-          className="w-full inline-flex items-center justify-center rounded-md bg-accent px-4 py-3 text-[14px] font-medium leading-5 text-accent-foreground hover:bg-accent-dark disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+          className="w-full inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-4 py-3 text-[14px] font-medium leading-5 text-accent-foreground hover:bg-accent-dark disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
         >
           {isPending ? "Saving…" : "Save Profile"}
         </button>

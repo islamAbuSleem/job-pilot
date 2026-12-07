@@ -75,8 +75,9 @@ export default async function DashboardPage() {
       activity = await getRecentActivity(user.id);
       charts = await getDashboardCharts(user.id);
     }
-  } catch {
-    showBanner = false;
+  } catch (error) {
+    console.error("[dashboard] failed to load dashboard data", error);
+    throw error;
   }
 
   return (
