@@ -8,6 +8,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import Link from "next/link";
 
 export type JobsOverTimePoint = {
   day: string;
@@ -28,9 +29,17 @@ export function JobsOverTimeChart({ data }: Props) {
         Jobs Found Over Time
       </h2>
       {!hasData ? (
-        <p className="mt-4 text-[14px] leading-5 text-text-muted">
-          No jobs found yet.
-        </p>
+        <div className="mt-4">
+          <p className="text-[14px] leading-5 text-text-secondary">
+            No jobs found yet.
+          </p>
+          <Link
+            href="/find-jobs"
+            className="mt-3 inline-flex min-h-11 items-center rounded-md border border-border bg-surface px-4 text-[14px] font-medium text-text-primary hover:bg-surface-secondary transition-colors"
+          >
+            Run a search
+          </Link>
+        </div>
       ) : (
         <div className="mt-4 h-[280px]">
           <ResponsiveContainer width="100%" height="100%">

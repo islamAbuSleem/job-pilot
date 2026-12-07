@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export type ActivityTone = "accent" | "info" | "success";
 
 export type ActivityEntry = {
@@ -24,9 +26,17 @@ export function RecentActivity({ entries }: Props) {
         Recent Activity
       </h2>
       {entries.length === 0 ? (
-        <p className="mt-4 text-[14px] leading-5 text-text-muted">
-          No activity yet. Run your first job search to get started.
-        </p>
+        <div className="mt-4">
+          <p className="text-[14px] leading-5 text-text-secondary">
+            No activity yet. Run your first job search to get started.
+          </p>
+          <Link
+            href="/find-jobs"
+            className="mt-3 inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-[14px] font-medium text-accent-foreground hover:bg-accent-dark transition-colors"
+          >
+            Find jobs
+          </Link>
+        </div>
       ) : (
         <ul className="mt-4 flex flex-col gap-5">
           {entries.map((entry) => {

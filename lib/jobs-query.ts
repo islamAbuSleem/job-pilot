@@ -23,6 +23,7 @@ export type JobRow = {
   match_score: number | null;
   salary: string | null;
   found_at: string;
+  external_apply_url?: string | null;
 };
 
 export type ListJobsResult = {
