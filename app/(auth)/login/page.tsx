@@ -63,11 +63,11 @@ export default async function LoginPage({ searchParams }: Props) {
 
             <p className="mt-8 text-center text-[12px] leading-4 text-text-muted">
               By continuing, you agree to JobPilot&rsquo;s{" "}
-              <Link href="#" className="text-accent hover:underline">
+              <Link href="/terms" className="text-accent hover:underline">
                 Terms
               </Link>{" "}
               and{" "}
-              <Link href="#" className="text-accent hover:underline">
+              <Link href="/privacy" className="text-accent hover:underline">
                 Privacy Policy
               </Link>
               .

@@ -22,15 +22,15 @@ export function Footer() {
         <ul className="flex items-center gap-6">
           <li>
             <Link
-              href="/dashboard"
+              href="/find-jobs"
               className="text-[14px] font-medium text-text-dark hover:text-accent transition-colors"
             >
-              Dashboard
+              Find Jobs
             </Link>
           </li>
           <li>
             <Link
-              href="#"
+              href="/privacy"
               className="text-[14px] font-medium text-text-dark hover:text-accent transition-colors"
             >
               Privacy Policy
@@ -38,10 +38,10 @@ export function Footer() {
           </li>
           <li>
             <Link
-              href="#"
+              href="/terms"
               className="text-[14px] font-medium text-text-dark hover:text-accent transition-colors"
             >
-              Terms &amp; Condition
+              Terms &amp; Conditions
             </Link>
           </li>
         </ul>

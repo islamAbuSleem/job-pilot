@@ -14,10 +14,10 @@ export class Stagehand {
   static create(): never {
     throw new Error(MESSAGE);
   }
-  async extract(): never {
+  async extract(): Promise<never> {
     throw new Error(MESSAGE);
   }
-  async close(): never {
+  async close(): Promise<never> {
     throw new Error(MESSAGE);
   }
 }

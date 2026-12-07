@@ -1,4 +1,15 @@
 import { createCanvas, type SKRSContext2D, type Canvas } from "@napi-rs/canvas";
+import type { PDFDocumentProxy } from "pdfjs-dist";
+
+type PdfJsModule = {
+  getDocument: (options: {
+    data: Uint8Array;
+    disableFontFace: boolean;
+    isEvalSupported: boolean;
+    useSystemFonts: boolean;
+    canvasFactory: NodeCanvasFactory;
+  }) => { promise: Promise<PDFDocumentProxy> };
+};
 
 type RasterizedPage = {
   pageNumber: number;
@@ -35,7 +46,7 @@ function clampScale(longestSide: number): number {
 }
 
 export async function rasterizePdfPages(uint8: Uint8Array): Promise<RasterizedPage[]> {
-  const pdfjs: any = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const pdfjs: PdfJsModule = await import("pdfjs-dist/legacy/build/pdf.mjs");
 
   const factory = new NodeCanvasFactory();
 
@@ -75,7 +86,6 @@ export async function rasterizePdfPages(uint8: Uint8Array): Promise<RasterizedPa
         canvasContext: canvasAndContext.context as unknown as CanvasRenderingContext2D,
         canvas: canvasAndContext.canvas as unknown as HTMLCanvasElement,
         viewport,
-        canvasFactory: factory,
       }).promise;
 
       const png = canvasAndContext.canvas.toBuffer("image/png");
