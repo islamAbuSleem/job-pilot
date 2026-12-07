@@ -7,6 +7,7 @@ type Props = {
 
 export function BottomCta({ isAuthed }: Props) {
   const primaryHref = isAuthed ? "/dashboard" : "/login";
+  const secondaryHref = isAuthed ? "/find-jobs" : "/login?next=/find-jobs";
 
   return (
     <section className="relative overflow-hidden">
@@ -38,7 +39,7 @@ export function BottomCta({ isAuthed }: Props) {
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
-            href="/find-jobs"
+            href={secondaryHref}
             className="inline-flex items-center rounded-md px-5 py-2.5 bg-surface border border-border text-text-primary text-[14px] font-medium hover:bg-surface-secondary transition-colors"
           >
             Find Your First Match

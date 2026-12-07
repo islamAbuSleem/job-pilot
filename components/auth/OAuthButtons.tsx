@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { Loader2 } from "lucide-react";
 import { initiateOAuth } from "@/actions/auth";
 import { captureEvent } from "@/lib/posthog-client";
 
@@ -109,9 +110,14 @@ export function OAuthButtons({ nextPath }: Props) {
             type="button"
             onClick={() => handleClick(p.id)}
             disabled={isDisabled}
+            aria-busy={isLoading}
             className="w-full inline-flex items-center justify-center gap-3 rounded-md border border-border bg-surface px-4 py-2.5 text-[14px] font-medium text-text-primary hover:bg-surface-secondary disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
           >
-            <Icon className="w-5 h-5" />
+            {isLoading ? (
+              <Loader2 className="w-5 h-5 animate-spin" aria-hidden />
+            ) : (
+              <Icon className="w-5 h-5" />
+            )}
             <span>{isLoading ? "Redirecting..." : p.label}</span>
           </button>
         );

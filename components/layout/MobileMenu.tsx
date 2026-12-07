@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Lock, Menu, X } from "lucide-react";
 
 type Props = {
   isAuthed: boolean;
@@ -11,9 +11,9 @@ type Props = {
 };
 
 const LINKS = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/find-jobs", label: "Find Jobs" },
-  { href: "/profile", label: "Profile" },
+  { href: "/dashboard", label: "Dashboard", requiresAuth: true },
+  { href: "/find-jobs", label: "Find Jobs", requiresAuth: false },
+  { href: "/profile", label: "Profile", requiresAuth: true },
 ] as const;
 
 function linkClass(active: boolean) {
@@ -61,7 +61,7 @@ export function MobileMenu({ isAuthed, activePath }: Props) {
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={open}
         aria-controls="mobile-navigation"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-dark hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent md:hidden"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-dark hover:bg-surface-secondary md:hidden"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
@@ -76,16 +76,21 @@ export function MobileMenu({ isAuthed, activePath }: Props) {
         <ul className="flex flex-col gap-1 px-6 py-4">
           {LINKS.map((link) => {
             const active = activePath === link.href;
+            const locked = link.requiresAuth && !isAuthed;
 
             return (
               <li key={link.href}>
                 <Link
-                  href={link.href}
+                  href={locked ? `/login?next=${link.href}` : link.href}
                   onClick={close}
                   aria-current={active ? "page" : undefined}
+                  aria-label={locked ? `${link.label} (sign in required)` : undefined}
                   className={linkClass(active)}
                 >
                   {link.label}
+                  {locked ? (
+                    <Lock className="ml-1.5 h-3.5 w-3.5" aria-hidden />
+                  ) : null}
                 </Link>
               </li>
             );

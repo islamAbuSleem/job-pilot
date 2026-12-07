@@ -8,9 +8,11 @@ function redirectWithClearedCookies(
   request: NextRequest,
   destination: string,
   errorParam?: string,
+  nextPath?: string | null,
 ): NextResponse {
   const url = new URL(destination, request.url);
   if (errorParam) url.searchParams.set("error", errorParam);
+  if (nextPath) url.searchParams.set("next", nextPath);
   const response = NextResponse.redirect(url);
   response.cookies.delete("insforge_code_verifier");
   response.cookies.delete(POST_AUTH_COOKIE);
@@ -21,6 +23,11 @@ export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("insforge_code");
   const oauthError = request.nextUrl.searchParams.get("error");
 
+  const cookieStore = await cookies();
+  const safeNext = sanitizeNextPath(
+    cookieStore.get(POST_AUTH_COOKIE)?.value,
+  );
+
   if (oauthError || !code) {
     if (oauthError) {
       console.warn("[auth/callback] OAuth callback failed", { error: oauthError });
@@ -28,21 +35,30 @@ export async function GET(request: NextRequest) {
     await captureServerEvent("anonymous", "oauth_failed", {
       reason: oauthError ?? "missing_code",
     });
-    return redirectWithClearedCookies(request, "/login", "oauth_failed");
+    return redirectWithClearedCookies(
+      request,
+      "/login",
+      "oauth_failed",
+      safeNext,
+    );
   }
 
-  const cookieStore = await cookies();
   const codeVerifier = cookieStore.get("insforge_code_verifier")?.value;
   if (!codeVerifier) {
     await captureServerEvent("anonymous", "oauth_failed", {
       reason: "missing_verifier",
     });
-    return redirectWithClearedCookies(request, "/login", "missing_verifier");
+    return redirectWithClearedCookies(
+      request,
+      "/login",
+      "missing_verifier",
+      safeNext,
+    );
   }
 
-  const rawNext = cookieStore.get(POST_AUTH_COOKIE)?.value;
-  const safeNext = sanitizeNextPath(rawNext) ?? "/dashboard";
-  const response = NextResponse.redirect(new URL(safeNext, request.url));
+  const response = NextResponse.redirect(
+    new URL(safeNext ?? "/dashboard", request.url),
+  );
 
   const auth = createAuthActions({
     requestCookies: request.cookies,
@@ -58,7 +74,12 @@ export async function GET(request: NextRequest) {
       reason: "exchange_failed",
       error_message: error?.message,
     });
-    return redirectWithClearedCookies(request, "/login", "exchange_failed");
+    return redirectWithClearedCookies(
+      request,
+      "/login",
+      "exchange_failed",
+      safeNext,
+    );
   }
 
   await captureServerEvent(data.user.id, "oauth_succeeded", {
