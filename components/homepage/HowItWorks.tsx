@@ -30,7 +30,7 @@ export function HowItWorks() {
             key={step.title}
             className="rounded-2xl border border-border bg-surface p-6"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent-muted text-[14px] font-semibold text-accent">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent-muted text-[14px] font-semibold text-accent-dark">
               {index + 1}
             </span>
             <h3 className="mt-4 text-[16px] font-semibold leading-6 text-text-primary">

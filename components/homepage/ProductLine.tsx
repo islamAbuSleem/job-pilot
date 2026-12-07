@@ -11,10 +11,10 @@ export function ProductLine() {
         <p className="text-[12px] font-medium tracking-[0.2em] text-accent uppercase">
           Built for the whole search
         </p>
-        <p className="mt-6 max-w-3xl mx-auto text-[22px] md:text-[26px] font-medium leading-snug text-text-primary">
+        <h2 className="mt-6 max-w-3xl mx-auto text-[22px] md:text-[26px] font-medium leading-snug text-text-primary">
           One place for matched jobs, company research, and every application
           you send.
-        </p>
+        </h2>
         <ul className="mt-6 flex flex-col items-center gap-2 text-[14px] leading-5 text-text-secondary">
           {POINTS.map((point) => (
             <li key={point}>{point}</li>

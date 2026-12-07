@@ -20,7 +20,7 @@ const OG_IMAGE = {
 // Relative canonical/OG URLs need an absolute base; deploys set
 // NEXT_PUBLIC_APP_URL, and builds without it fall back to the production URL.
 const APP_URL =
-  process.env.NEXT_PUBLIC_APP_URL ?? "https://job-pilot.islamabusleem.workers.dev";
+  process.env.NEXT_PUBLIC_APP_URL || "https://job-pilot.islamabusleem.workers.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
