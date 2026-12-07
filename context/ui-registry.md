@@ -35,6 +35,7 @@ After building any component — update this file with the component name, file 
 - `footer` → `w-full bg-surface border-t border-border`
 - inner → `mx-auto max-w-[1440px] px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4`
 - links → `text-[14px] font-medium text-text-dark hover:text-accent`
+- Links (public): Find Jobs → `/find-jobs`, Privacy Policy → `/privacy`, Terms & Conditions → `/terms`. No auth-only links.
 
 ### Homepage
 
@@ -459,7 +460,34 @@ Last updated: 2026-09-02
 - Subhead → `mt-2 text-[14px] leading-5 text-text-secondary`
 - Error banner (only when `error` is present) → `mt-6 rounded-md border border-border bg-surface-secondary px-3 py-2 text-[13px] text-error`
 - Error messages map (oauth_failed / missing_verifier / exchange_failed) is defined in the page; add to it if a new error is introduced.
-- Footer legal text → `mt-8 text-center text-[12px] leading-4 text-text-muted` with accent-colored inline links.
+- Footer legal text → `mt-8 text-center text-[12px] leading-4 text-text-muted` with accent-colored inline links to `/terms` and `/privacy`.
+
+### Legal
+
+#### `LegalPage` — `components/legal/LegalPage.tsx`
+- Full-page shell shared by `/terms` and `/privacy`: `min-h-screen flex flex-col bg-background`, `Navbar`, `Footer`, and `PageviewTracker`.
+- Container → `mx-auto max-w-3xl px-6 md:px-8 py-12`; document card → `bg-surface border border-border rounded-2xl p-8 md:p-12` + standard card shadow.
+- Eyebrow "Legal" → `text-[12px] font-semibold uppercase tracking-[0.16em] text-accent`; h1 → `text-[32px] font-bold leading-tight tracking-tight text-text-primary`; updated date → `text-[12px] leading-4 text-text-muted`.
+- Body → `mt-8 flex flex-col gap-8 text-[14px] leading-6 text-text-secondary`.
+- Server Component taking `isAuthed`, `path`, `title`, `lastUpdated`, and `children`.
+
+#### `LegalSection` — `components/legal/LegalSection.tsx`
+- Section wrapper: h2 → `text-[16px] font-semibold leading-6 text-text-primary`; body → `mt-2 flex flex-col gap-3`.
+- Lists use `list-disc pl-5 flex flex-col gap-1`.
+
+#### `TermsPage` — `app/terms/page.tsx`
+- Public Server Component; `isAuthed` from the `insforge_access_token` cookie. Metadata title "Terms & Conditions — JobPilot".
+- Plain-language placeholder terms for a portfolio demo: demo scope, acceptable use, accounts, AI output, content ownership, third-party services, availability, disclaimer, liability, changes, contact.
+- Last updated `December 7, 2026`; closing note states the text is not legal advice.
+
+#### `PrivacyPage` — `app/privacy/page.tsx`
+- Public Server Component; same cookie-derived `isAuthed` pattern. Metadata title "Privacy Policy — JobPilot".
+- Plain-language placeholder notice: collected data, use, AI processing, cookies, third-party services, retention/deletion, security, choices, children, changes, contact.
+- Last updated `December 7, 2026`; closing note states the text is not legal advice.
+
+#### `NotFound` — `app/not-found.tsx`
+- Root not-found for all unmatched URLs (Next 16 handles this automatically). Renders inside the root layout.
+- Logo-only header (same mark/text pattern as login), centered `max-w-md` block: `404` eyebrow in accent, `text-[32px] font-bold` "Page not found", muted supporting line, accent "Back to home" button with `ArrowLeft`, plus the shared `Footer`.
 
 ### Server infrastructure
 

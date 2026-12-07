@@ -8,6 +8,12 @@ import ResumePDF from "./resume-pdf";
 export const runtime = "nodejs";
 export const maxDuration = 120;
 
+type ResumePDFData = Parameters<typeof ResumePDF>[0]["data"];
+
+function renderResumeDocument(data: ResumePDFData) {
+  return <ResumePDF data={data} />;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const insforge = await createInsforgeServer();
@@ -53,7 +59,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const buffer = await renderToBuffer(<ResumePDF data={{ ...result.data, full_name: profile.full_name ?? undefined, current_title: profile.current_title ?? undefined }} />);
+    const buffer = await renderToBuffer(
+      renderResumeDocument({
+        ...result.data,
+        full_name: profile.full_name ?? undefined,
+        current_title: profile.current_title ?? undefined,
+      }),
+    );
 
     const path = `${user.id}/resume.pdf`;
     const file = new File([buffer as never], "resume.pdf", { type: "application/pdf" });

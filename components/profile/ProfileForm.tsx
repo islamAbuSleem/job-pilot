@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import {
   Education,
   type EducationData,
@@ -75,6 +75,7 @@ const DEFAULT_DATA: FormData = {
 
 export function ProfileForm({ initialData, resumeFile, onResumeFileChange, onCompletionChange, onSaved }: Props) {
   const [data, setData] = useState<FormData>(initialData ?? DEFAULT_DATA);
+  const [syncedInitialData, setSyncedInitialData] = useState(initialData);
   const [isPending, startTransition] = useTransition();
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -82,9 +83,12 @@ export function ProfileForm({ initialData, resumeFile, onResumeFileChange, onCom
   // Sync with parent when `initialData` changes — e.g. after the user clicks
   // "Extract from Resume" and ProfileEditor.setFormData(mapped) runs. Without
   // this, the form would keep showing its own pre-extraction useState snapshot.
-  useEffect(() => {
+  // Adjusting state during render is the React-recommended alternative to an
+  // effect here, because the form is derived from a parent-owned snapshot.
+  if (initialData !== syncedInitialData) {
+    setSyncedInitialData(initialData);
     setData(initialData ?? DEFAULT_DATA);
-  }, [initialData]);
+  }
 
   function notifyCompletion(next: FormData) {
     if (!onCompletionChange) return;

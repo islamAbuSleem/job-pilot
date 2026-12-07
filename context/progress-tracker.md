@@ -7,7 +7,7 @@ Update this file after every completed feature. Any AI agent reading this should
 ## Current Status
 
 **Phase:** 5 — Dashboard
-**Last completed:** Auth refresh 401 fix (reroute hosted refresh POSTs to app route)
+**Last completed:** Legal pages, link wiring, and branded 404 (task 01)
 **Next:** Live-verify token refresh in browser (expiry repro — see Decisions)
 
 ---
@@ -51,6 +51,13 @@ Update this file after every completed feature. Any AI agent reading this should
 - [x] 15 Stats Bar — Real Data
 - [x] 16 Recent Activity — Real Data
 - [x] 17 Analytics Charts — Real Data
+
+### Task 01 — Legal Pages
+
+- [x] Terms page (`/terms`)
+- [x] Privacy page (`/privacy`)
+- [x] Branded root not-found page
+- [x] Footer + login legal links wired
 
 ---
 
@@ -259,6 +266,13 @@ Update this file after every completed feature. Any AI agent reading this should
 - Page calls `getDashboardCharts(user.id)` inside the authenticated branch, passes real data to all three chart components. Deleted the three `MOCK_*` constants and the now-unused type imports.
 - Deviation from build-plan.md:433-443 (PostHog Query API) — charts derive from InsForge DB, same rationale as Features 15/16 (no PostHog Personal API key, no Query API patterns in library-docs, configured PostHog MCP not callable from this session). Numbers will differ from PostHog event counts by construction (different source; 30-day overTime window collapsed into 7 weekday buckets to fit the chart component).
 - `npm run build` clean; eslint clean on touched files.
+
+### Task 01 — Legal Pages + Branded 404
+- New `app/terms/page.tsx` and `app/privacy/page.tsx` share `components/legal/LegalPage.tsx` (Navbar + Footer + PageviewTracker, `max-w-3xl` card) and `components/legal/LegalSection.tsx`. Both are public Server Components that read `isAuthed` from `insforge_access_token`, matching the other pages.
+- Legal copy is intentionally plain, dated "December 7, 2026", and states it is a portfolio-demo placeholder, not legal advice.
+- `app/not-found.tsx` uses the logo-only header pattern from login: 404 eyebrow, "Page not found", supporting line, and a "Back to home" primary button, with the shared footer. Verified a real unmatched URL returns HTTP 404 with the branded body.
+- Footer links are now Find Jobs → `/find-jobs`, Privacy Policy → `/privacy`, Terms & Conditions → `/terms` (label fixed from "Terms & Condition"). Login legal links now point to `/terms` and `/privacy`.
+- Validation blockers already present on main were fixed in this branch: `lib/edge-stubs/stagehand.ts` async methods returned `never` (must be `Promise<never>`, which broke `next build`); eslint violations in `app/api/resume/generate/route.tsx` (JSX inside try/catch → hoisted element factory), `components/profile/ProfileForm.tsx` (setState in effect → render-phase prop sync), and `lib/pdf-vision.ts` (`any` → local `PdfJsModule` type). `npm run lint` passes with 3 pre-existing unused-variable warnings; `npx tsc --noEmit` and `npm run build` are clean.
 
 ## Notes
 
