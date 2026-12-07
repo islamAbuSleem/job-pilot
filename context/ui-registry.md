@@ -64,7 +64,7 @@ After building any component — update this file with the component name, file 
 - shadow → `shadow-[0px_1px_3px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]`
 - "Sample data" badge → `absolute right-3 top-3 z-10 rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] font-medium leading-4 text-text-secondary shadow-sm`. The preview numbers are illustrative, never presented as real user data. Alt text says "Sample ... example ... stats".
 - frame → `relative aspect-[768/1416] md:aspect-[4788/2416]`, image `absolute inset-0 h-full w-full object-cover`, `fetchPriority="high"`.
-- Art direction via `getImageProps` + `<picture>`: `<source media="(min-width: 768px)">` serves `dashboard-demo.png` (4788×2416) with `sizes="(min-width: 1440px) 1376px, calc(100vw - 64px)"`; the `<img>` fallback serves `dashboard-stats-mobile.png` (768×1416, the stats row cropped and stacked) with `sizes="calc(100vw - 64px)"`.
+- Art direction with a plain `<picture>`: `<source media="(min-width: 768px)" srcSet="/images/dashboard-demo.png" />` and an `<img src="/images/dashboard-stats-mobile.png">` fallback with `width={768} height={1416}`, shared alt text, `loading="lazy"` and `decoding="async"`. No `next/image` / `getImageProps` here: vinext treats `getImageProps` as a client reference, which crashed the homepage on Cloudflare Workers.
 
 #### `ManageSection` — `components/homepage/ManageSection.tsx`
 - section → `mx-auto max-w-[1440px] px-8 py-16`
