@@ -28,7 +28,11 @@ function subscribeSaved(callback: () => void) {
 }
 
 function getSavedSnapshot(): string {
-  return window.localStorage.getItem(SAVED_KEY) ?? "[]";
+  try {
+    return window.localStorage.getItem(SAVED_KEY) ?? "[]";
+  } catch {
+    return "[]";
+  }
 }
 
 function getSavedServerSnapshot(): string {
@@ -123,7 +127,7 @@ export function JobsList({
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Filter by company or role..."
-              aria-label="Filter saved jobs by company or role"
+              aria-label="Filter jobs by company or role"
               className="w-full bg-surface border border-border rounded-md pl-10 pr-3 py-2 text-[14px] leading-5 text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent"
             />
           </form>
@@ -189,7 +193,7 @@ export function JobsList({
                   <div className="flex flex-col gap-3 p-4 md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)_auto] md:items-center md:gap-4 md:px-6 md:py-4">
                     <Link
                       href={`/find-jobs/${job.id}`}
-                      className="flex min-w-0 flex-col gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:contents"
+                      className="flex min-w-0 flex-col gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:col-span-5 md:grid md:grid-cols-subgrid md:items-center"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <CompanyMark name={job.company} />
