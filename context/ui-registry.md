@@ -53,15 +53,16 @@ After building any component — update this file with the component name, file 
 - section → relative, radial gradient backdrop (purple → pink → blue at 0.7 opacity)
 - inner → `mx-auto max-w-[1440px] px-8 py-24 md:py-32 text-center`
 - h1 → `text-[44px] md:text-[64px] font-bold leading-[1.1] tracking-tight text-text-primary`
-- subhead → `mt-6 max-w-2xl mx-auto text-[16px] leading-6 text-text-secondary`
+- subhead → `mt-6 max-w-2xl mx-auto text-[16px] leading-6 text-text-dark` (WCAG AA on the pastel gradient; `text-secondary` was only ~3.8:1 there)
 - primary button → `bg-text-primary text-surface` (dark "Get Started" with arrow)
 - secondary button → `bg-surface border border-border text-text-primary`
 - buttons row → `mt-8 flex flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:items-center`; each button `w-full ... min-[480px]:w-auto` with `whitespace-nowrap`, so they stack full width under 480px and sit side by side above it.
 - Accepts `isAuthed: boolean` prop. Primary button href becomes `/dashboard` when authed, otherwise `/login`.
 
 #### `DashboardPreview` — `components/homepage/DashboardPreview.tsx`
-- wrapper → `rounded-2xl overflow-hidden bg-surface border border-border`
+- wrapper → `relative rounded-2xl overflow-hidden bg-surface border border-border`
 - shadow → `shadow-[0px_1px_3px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]`
+- "Sample data" badge → `absolute right-3 top-3 z-10 rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] font-medium leading-4 text-text-secondary shadow-sm`. The preview numbers are illustrative, never presented as real user data. Alt text says "Sample ... example ... stats".
 - frame → `relative aspect-[768/1416] md:aspect-[4788/2416]`, image `absolute inset-0 h-full w-full object-cover`, `fetchPriority="high"`.
 - Art direction via `getImageProps` + `<picture>`: `<source media="(min-width: 768px)">` serves `dashboard-demo.png` (4788×2416) with `sizes="(min-width: 1440px) 1376px, calc(100vw - 64px)"`; the `<img>` fallback serves `dashboard-stats-mobile.png` (768×1416, the stats row cropped and stacked) with `sizes="calc(100vw - 64px)"`.
 
@@ -77,17 +78,23 @@ After building any component — update this file with the component name, file 
 #### `ApplySection` — `components/homepage/ApplySection.tsx`
 - same structure as `ManageSection` with order reversed on mobile (`order-1 md:order-2` on text, `order-2 md:order-1` on image)
 
-#### `Testimonial` — `components/homepage/Testimonial.tsx`
+#### `HowItWorks` — `components/homepage/HowItWorks.tsx`
+- section → `mx-auto max-w-[1440px] px-8 py-16`; centered heading block.
+- h2 → `text-[40px] md:text-[48px] font-bold leading-tight tracking-tight text-text-primary`; subhead → `mt-4 text-[16px] leading-6 text-text-secondary`.
+- 3-step grid → `mt-10 grid grid-cols-1 gap-4 md:grid-cols-3` of `rounded-2xl border border-border bg-surface p-6` cards (Add profile, Get matched jobs, Track and apply).
+- Step number → `inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent-muted text-[14px] font-semibold text-accent`; title → `mt-4 text-[16px] font-semibold leading-6 text-text-primary`; body → `mt-2 text-[14px] leading-5 text-text-secondary`.
+
+#### `ProductLine` — `components/homepage/ProductLine.tsx`
+- Neutral replacement for the old fake testimonial (no invented user, avatar, or quote).
 - card → `rounded-2xl border border-border bg-surface p-8 md:p-12 text-center`
-- eyebrow → `text-[12px] font-medium tracking-[0.2em] text-accent uppercase`
-- quote → `mt-6 max-w-3xl mx-auto text-[22px] md:text-[26px] font-medium leading-snug text-text-primary`
-- avatar → `w-10 h-10 rounded-full`
-- name → `text-[14px] font-semibold text-text-primary`
-- role → `text-[12px] text-text-muted`
+- eyebrow → `text-[12px] font-medium tracking-[0.2em] text-accent uppercase` ("Built for the whole search")
+- line → `mt-6 max-w-3xl mx-auto text-[22px] md:text-[26px] font-medium leading-snug text-text-primary`
+- supporting list → `mt-6 flex flex-col items-center gap-2 text-[14px] leading-5 text-text-secondary` (matched jobs, company research, tracked applications).
 
 #### `BottomCta` — `components/homepage/BottomCta.tsx`
 - mirror of `Hero` with a different radial gradient backdrop
 - inner → `mx-auto max-w-[1440px] px-8 py-24 text-center`
+- subhead → `mt-4 text-[16px] text-text-dark` (same AA reason as Hero)
 - Accepts `isAuthed: boolean` prop. Same href logic as Hero.
 
 ### Profile

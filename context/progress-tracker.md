@@ -7,7 +7,7 @@ Update this file after every completed feature. Any AI agent reading this should
 ## Current Status
 
 **Phase:** 5 — Dashboard
-**Last completed:** Guest experience and login flow polish (task 03)
+**Last completed:** Landing page trust, SEO, How it works, and contrast polish (task 04)
 **Next:** Live-verify token refresh in browser (expiry repro — see Decisions)
 
 ---
@@ -289,6 +289,17 @@ Update this file after every completed feature. Any AI agent reading this should
 - `OAuthButtons` pending state now shows a `Loader2` spinner, "Redirecting...", `aria-busy`, and disables both providers; failures/cancellations render a `role="alert"` message. Verified by clicking a provider offline: alert appears and buttons re-enable.
 - `app/api/auth/callback/route.ts` preserves the sanitized `next` on every error redirect (oauth_failed / missing_verifier / exchange_failed) so a retry still returns to the intended page.
 - Focus rings: global `:focus-visible` baseline in `globals.css` (`outline: 2px solid var(--color-accent); outline-offset: 2px`) for links, buttons, `[role="button"]`, and summaries; removed the `focus:outline-none` on Find Jobs rows so they get it too. Verified with real Tab presses (link and OAuth button both show a 2px accent ring).
+- `npm run lint` 0 errors (3 pre-existing unused-variable warnings); `npx tsc --noEmit` and `npm run build` clean.
+
+### Task 04 — Landing Polish, Trust + SEO
+- `DashboardPreview` is labeled "Sample data" (absolute pill over the card) and its alt text now says sample/example stats instead of asserting the numbers.
+- Removed the invented "Tom Wilson" testimonial and its stock avatar (`public/images/user-icon.png` deleted); replaced with `ProductLine`, a neutral product statement ("Built for the whole search") plus three concrete capabilities.
+- New `HowItWorks` strip above the product line: Add profile → Get matched jobs → Track and apply, using the standard card surface, with numbered accent badges. 1 column on mobile, 3 at `md`.
+- SEO in `app/layout.tsx`: `metadataBase` from `NEXT_PUBLIC_APP_URL` (deployment URL fallback), Open Graph title/description/image (1200×630, width/height/alt), Twitter `summary_large_image`, plus `viewport.themeColor = #7c5cfc`. Homepage adds `alternates.canonical = "/"`.
+- Generated `public/og-image.png` (1200×630) with the logo mark, wordmark, tagline, and subline on the pastel brand backdrop.
+- `prefers-reduced-motion: reduce` global rule in `globals.css` collapses animations/transitions and disables smooth scrolling (kept alongside the task 03 focus-ring baseline).
+- Contrast: gray body text on the landing page uses `text-secondary` (#6a7282 → 4.52:1 on background, 4.84:1 on white, passes AA). Hero and bottom-CTA subheads moved from `text-secondary` to `text-dark` (#364153 → 7.5:1) because the pastel gradient backdrop dropped secondary below 4.5. `text-muted` (#99a1af, 2.43–2.60:1) is not used on the landing page.
+- Verified in the browser at 360/390/768: no horizontal scroll, badge visible, 3 steps with 1/3 columns at the breakpoint. Metadata and reduced-motion rules confirmed in the served HTML/CSS.
 - `npm run lint` 0 errors (3 pre-existing unused-variable warnings); `npx tsc --noEmit` and `npm run build` clean.
 
 ## Notes

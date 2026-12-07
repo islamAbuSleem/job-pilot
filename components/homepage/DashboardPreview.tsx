@@ -1,7 +1,7 @@
 import { getImageProps } from "next/image";
 
 const ALT =
-  "JobPilot dashboard preview showing 284 jobs found, an 82% average match rate, 35 companies researched, and 28 jobs this week";
+  "Sample JobPilot dashboard preview with example job, match-rate, company research, and weekly activity stats";
 
 export function DashboardPreview() {
   const {
@@ -30,7 +30,10 @@ export function DashboardPreview() {
 
   return (
     <section className="mx-auto max-w-[1440px] px-8">
-      <div className="rounded-2xl overflow-hidden bg-surface border border-border shadow-[0px_1px_3px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]">
+      <div className="relative rounded-2xl overflow-hidden bg-surface border border-border shadow-[0px_1px_3px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]">
+        <span className="absolute right-3 top-3 z-10 rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] font-medium leading-4 text-text-secondary shadow-sm">
+          Sample data
+        </span>
         <div className="relative aspect-[768/1416] md:aspect-[4788/2416]">
           <picture>
             <source
