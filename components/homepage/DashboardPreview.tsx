@@ -12,6 +12,11 @@ export function DashboardPreview() {
           <picture>
             <source
               media="(min-width: 768px)"
+              type="image/webp"
+              srcSet="/images/dashboard-demo.webp"
+            />
+            <source
+              media="(min-width: 768px)"
               srcSet="/images/dashboard-demo.png"
             />
             <img
