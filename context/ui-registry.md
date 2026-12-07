@@ -21,7 +21,7 @@ After building any component — update this file with the component name, file 
 ### Layout
 
 #### `Navbar` — `components/layout/Navbar.tsx`
-- `header` → `w-full bg-surface border-b border-border`
+- `header` → `relative w-full bg-surface border-b border-border` (relative so the mobile menu can drop down from `top-16`)
 - inner `nav` → `mx-auto max-w-[1440px] h-16 px-6 flex items-center justify-between`
 - logo mark → 36×36, `rounded-[10px]`, gradient `linear-gradient(45deg, #7C5CFC 0%, #4A2EC5 100%)`
 - logo text → `text-[19px] font-bold leading-7 text-text-darkest`
@@ -30,11 +30,19 @@ After building any component — update this file with the component name, file 
 - primary CTA → `inline-flex items-center justify-center rounded-md px-4 py-2 bg-accent text-accent-foreground text-[14px] font-medium hover:bg-accent-dark transition-colors`
 - Accepts `isAuthed: boolean` prop. When true, CTA label changes to "Open dashboard" and href becomes `/dashboard`.
 - Accepts `activePath?: string` prop (Feature 09). When provided and matching `/dashboard`, `/find-jobs`, or `/profile`, that link gets the active style. Pass it from each page that uses the Navbar; falls back to all-inactive when omitted.
+- Below `md`, the link list and CTA are hidden (`hidden md:flex` / `hidden md:inline-flex`) and `MobileMenu` renders instead.
+
+#### `MobileMenu` — `components/layout/MobileMenu.tsx`
+- Client component (`"use client"`) rendered inside `Navbar`; receives `isAuthed` and `activePath`.
+- Hamburger button → `inline-flex h-11 w-11 items-center justify-center rounded-md text-text-dark hover:bg-surface-secondary focus-visible:ring-1 focus-visible:ring-accent md:hidden`, with `aria-label`, `aria-expanded`, `aria-controls="mobile-navigation"`. `Menu` icon closed, `X` open (lucide).
+- Panel → `absolute inset-x-0 top-16 z-20 overflow-hidden border-b border-border bg-surface transition-[max-height,opacity] duration-200 ease-out md:hidden`, open `max-h-96 opacity-100`, closed `max-h-0 opacity-0`, `inert` when closed.
+- Links → `flex min-h-11 items-center rounded-md px-3 text-[14px] font-medium`; active `bg-accent-muted text-accent`, otherwise `text-text-dark hover:bg-surface-secondary hover:text-accent`. Includes Dashboard, Find Jobs, Profile, plus a full-width accent CTA (Start for free / Open dashboard).
+- Closes on link click, on route change (render-phase `pathname` comparison), and on `Escape` (returns focus to the button).
 
 #### `Footer` — `components/layout/Footer.tsx`
 - `footer` → `w-full bg-surface border-t border-border`
 - inner → `mx-auto max-w-[1440px] px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4`
-- links → `text-[14px] font-medium text-text-dark hover:text-accent`
+- links → `text-[14px] font-medium text-text-dark hover:text-accent`; list wraps → `flex flex-wrap items-center justify-center gap-4 md:gap-6`
 - Links (public): Find Jobs → `/find-jobs`, Privacy Policy → `/privacy`, Terms & Conditions → `/terms`. No auth-only links.
 
 ### Homepage
@@ -46,12 +54,14 @@ After building any component — update this file with the component name, file 
 - subhead → `mt-6 max-w-2xl mx-auto text-[16px] leading-6 text-text-secondary`
 - primary button → `bg-text-primary text-surface` (dark "Get Started" with arrow)
 - secondary button → `bg-surface border border-border text-text-primary`
+- buttons row → `mt-8 flex flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:items-center`; each button `w-full ... min-[480px]:w-auto` with `whitespace-nowrap`, so they stack full width under 480px and sit side by side above it.
 - Accepts `isAuthed: boolean` prop. Primary button href becomes `/dashboard` when authed, otherwise `/login`.
 
 #### `DashboardPreview` — `components/homepage/DashboardPreview.tsx`
 - wrapper → `rounded-2xl overflow-hidden bg-surface border border-border`
 - shadow → `shadow-[0px_1px_3px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]`
-- image → `w-full h-auto` with `next/image`, `priority`
+- frame → `relative aspect-[768/1416] md:aspect-[4788/2416]`, image `absolute inset-0 h-full w-full object-cover`, `fetchPriority="high"`.
+- Art direction via `getImageProps` + `<picture>`: `<source media="(min-width: 768px)">` serves `dashboard-demo.png` (4788×2416) with `sizes="(min-width: 1440px) 1376px, calc(100vw - 64px)"`; the `<img>` fallback serves `dashboard-stats-mobile.png` (768×1416, the stats row cropped and stacked) with `sizes="calc(100vw - 64px)"`.
 
 #### `ManageSection` — `components/homepage/ManageSection.tsx`
 - section → `mx-auto max-w-[1440px] px-8 py-16`

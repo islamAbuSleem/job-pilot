@@ -30,17 +30,17 @@ export function Hero({ isAuthed }: Props) {
           Stop applying blind. JobPilot finds the jobs, researches the companies,
           and gives you everything you need to stand out.
         </p>
-        <div className="mt-8 flex items-center justify-center gap-3">
+        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 min-[480px]:flex-row min-[480px]:items-center">
           <Link
             href={primaryHref}
-            className="inline-flex items-center gap-2 rounded-md px-5 py-2.5 bg-text-primary text-surface text-[14px] font-medium hover:opacity-90 transition-opacity"
+            className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 bg-text-primary text-surface text-[14px] font-medium hover:opacity-90 transition-opacity min-[480px]:w-auto"
           >
             Get Started
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             href={secondaryHref}
-            className="inline-flex items-center rounded-md px-5 py-2.5 bg-surface border border-border text-text-primary text-[14px] font-medium hover:bg-surface-secondary transition-colors"
+            className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-md px-5 py-2.5 bg-surface border border-border text-text-primary text-[14px] font-medium hover:bg-surface-secondary transition-colors min-[480px]:w-auto"
           >
             Find Your First Match
           </Link>

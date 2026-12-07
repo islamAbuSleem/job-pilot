@@ -7,7 +7,7 @@ Update this file after every completed feature. Any AI agent reading this should
 ## Current Status
 
 **Phase:** 5 — Dashboard
-**Last completed:** Legal pages, link wiring, and branded 404 (task 01)
+**Last completed:** Mobile navigation, hero button stacking, and responsive dashboard preview (task 02)
 **Next:** Live-verify token refresh in browser (expiry repro — see Decisions)
 
 ---
@@ -273,6 +273,13 @@ Update this file after every completed feature. Any AI agent reading this should
 - `app/not-found.tsx` uses the logo-only header pattern from login: 404 eyebrow, "Page not found", supporting line, and a "Back to home" primary button, with the shared footer. Verified a real unmatched URL returns HTTP 404 with the branded body.
 - Footer links are now Find Jobs → `/find-jobs`, Privacy Policy → `/privacy`, Terms & Conditions → `/terms` (label fixed from "Terms & Condition"). Login legal links now point to `/terms` and `/privacy`.
 - Validation blockers already present on main were fixed in this branch: `lib/edge-stubs/stagehand.ts` async methods returned `never` (must be `Promise<never>`, which broke `next build`); eslint violations in `app/api/resume/generate/route.tsx` (JSX inside try/catch → hoisted element factory), `components/profile/ProfileForm.tsx` (setState in effect → render-phase prop sync), and `lib/pdf-vision.ts` (`any` → local `PdfJsModule` type). `npm run lint` passes with 3 pre-existing unused-variable warnings; `npx tsc --noEmit` and `npm run build` are clean.
+
+### Task 02 — Mobile Navigation + Hero
+- New `components/layout/MobileMenu.tsx` (client): 44×44 hamburger with `aria-label`/`aria-expanded`/`aria-controls`, slide-down panel (`max-h`/opacity transition, `inert` when closed) containing Dashboard, Find Jobs, Profile, and the auth CTA. Closes on link click, route change (render-phase pathname comparison), and Escape (focus returns to the button). Desktop links/CTA are now `hidden md:*` and the hamburger is `md:hidden`.
+- Hero buttons stack full width below 480px (`min-[480px]:flex-row`) with `whitespace-nowrap` single-line labels; footer link list wraps instead of overflowing.
+- `DashboardPreview` now uses `getImageProps` + `<picture>` art direction: desktop keeps `dashboard-demo.png` (4788×2416) with `sizes`, mobile gets a generated `dashboard-stats-mobile.png` (768×1416) cropped from the stats-row cards so the preview is readable instead of a tiny full dashboard.
+- Verified at 360/390/768px in the browser: no horizontal scroll, hamburger 44×44 visible under `md`, hero buttons stacked under 480 and side by side at 768, mobile/desktop preview sources switch correctly, Enter opens the menu, Escape closes it and restores focus.
+- `npm run lint` 0 errors (3 pre-existing unused-variable warnings); `npx tsc --noEmit` and `npm run build` clean.
 
 ## Notes
 
