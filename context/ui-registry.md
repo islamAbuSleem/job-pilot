@@ -27,7 +27,7 @@ After building any component — update this file with the component name, file 
 - logo text → `text-[19px] font-bold leading-7 text-text-darkest`
 - nav links → `text-[14px] font-medium leading-5 transition-colors text-text-dark hover:text-accent`
 - active link → `text-accent border-b-2 border-accent pb-1` (Feature 09 deviation from `ui-rules.md` — design shows underline; active color still #7C5CFC)
-- primary CTA → `inline-flex items-center justify-center rounded-md px-4 py-2 bg-accent text-accent-foreground text-[14px] font-medium hover:bg-accent-dark transition-colors`
+- primary CTA → `inline-flex items-center justify-center rounded-md px-4 py-2 bg-accent-dark text-accent-foreground text-[14px] font-medium hover:opacity-90 transition-opacity` (accent-dark so white text clears WCAG AA at 5.31:1; plain accent was 4.38:1)
 - Accepts `isAuthed: boolean` prop. When true, CTA label changes to "Open dashboard" and href becomes `/dashboard`.
 - Accepts `activePath?: string` prop (Feature 09). When provided and matching `/dashboard`, `/find-jobs`, or `/profile`, that link gets the active style. Pass it from each page that uses the Navbar; falls back to all-inactive when omitted.
 - Below `md`, the link list and CTA are hidden (`hidden md:flex` / `hidden md:inline-flex`) and `MobileMenu` renders instead.
@@ -63,8 +63,8 @@ After building any component — update this file with the component name, file 
 - wrapper → `relative rounded-2xl overflow-hidden bg-surface border border-border`
 - shadow → `shadow-[0px_1px_3px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]`
 - "Sample data" badge → `absolute right-3 top-3 z-10 rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] font-medium leading-4 text-text-secondary shadow-sm`. The preview numbers are illustrative, never presented as real user data. Alt text says "Sample ... example ... stats".
-- frame → `relative aspect-[768/1416] md:aspect-[4788/2416]`, image `absolute inset-0 h-full w-full object-cover`, `fetchPriority="high"`.
-- Art direction with a plain `<picture>`: `<source media="(min-width: 768px)" srcSet="/images/dashboard-demo.png" />` and an `<img src="/images/dashboard-stats-mobile.png">` fallback with `width={768} height={1416}`, shared alt text, `loading="lazy"` and `decoding="async"`. No `next/image` / `getImageProps` here: vinext treats `getImageProps` as a client reference, which crashed the homepage on Cloudflare Workers.
+- frame → `relative aspect-[768/1416] md:aspect-[4788/2416]`, image `absolute inset-0 h-full w-full object-cover`, `loading="lazy"`, `decoding="async"`.
+- Art direction with a plain `<picture>`: `<source media="(min-width: 768px)" type="image/webp" srcSet="/images/dashboard-demo.webp" />`, then a `<source media="(min-width: 768px)" srcSet="/images/dashboard-demo.png" />` fallback, then an `<img src="/images/dashboard-stats-mobile.png">` fallback with `width={768} height={1416}`, shared alt text, `loading="lazy"` and `decoding="async"`. The desktop WebP is a quality-80 conversion of the 4788×2416 PNG (2.0 MB → 1.1 MB). No `next/image` / `getImageProps` here: vinext treats `getImageProps` as a client reference, which crashed the homepage on Cloudflare Workers.
 
 #### `ManageSection` — `components/homepage/ManageSection.tsx`
 - section → `mx-auto max-w-[1440px] px-8 py-16`
@@ -87,7 +87,7 @@ After building any component — update this file with the component name, file 
 #### `ProductLine` — `components/homepage/ProductLine.tsx`
 - Neutral replacement for the old fake testimonial (no invented user, avatar, or quote).
 - card → `rounded-2xl border border-border bg-surface p-8 md:p-12 text-center`
-- eyebrow → `text-[12px] font-medium tracking-[0.2em] text-accent uppercase` ("Built for the whole search")
+- eyebrow → `text-[12px] font-medium tracking-[0.2em] text-accent-dark uppercase` ("Built for the whole search")
 - line → `mt-6 max-w-3xl mx-auto text-[22px] md:text-[26px] font-medium leading-snug text-text-primary`
 - supporting list → `mt-6 flex flex-col items-center gap-2 text-[14px] leading-5 text-text-secondary` (matched jobs, company research, tracked applications).
 

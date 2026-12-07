@@ -99,7 +99,7 @@ export function MobileMenu({ isAuthed, activePath }: Props) {
             <Link
               href={ctaHref}
               onClick={close}
-              className="flex min-h-11 w-full items-center justify-center rounded-md bg-accent px-4 text-[14px] font-medium text-accent-foreground transition-colors hover:bg-accent-dark"
+              className="flex min-h-11 w-full items-center justify-center rounded-md bg-accent-dark px-4 text-[14px] font-medium text-accent-foreground transition-opacity hover:opacity-90"
             >
               {ctaLabel}
             </Link>

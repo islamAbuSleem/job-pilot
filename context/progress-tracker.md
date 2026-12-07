@@ -7,7 +7,7 @@ Update this file after every completed feature. Any AI agent reading this should
 ## Current Status
 
 **Phase:** 5 — Dashboard
-**Last completed:** Signed-in app states audit: loading, empty, error/retry, responsive cards, profile dirty state (task 05)
+**Last completed:** WebP dashboard preview + landing page a11y contrast fixes (task 08)
 **Next:** Live-verify token refresh in browser (expiry repro — see Decisions)
 
 ---
@@ -310,6 +310,13 @@ Update this file after every completed feature. Any AI agent reading this should
 - Profile: unsaved-changes indicator + `beforeunload` warning, transient save confirmation (`role="status"`, 4s), 44px resume action buttons. Resume filename, 5MB limit, and PDF-only errors already existed.
 - Dashboard empty states already existed for stats/activity/charts; added "Find jobs"/"Run a search" CTAs to Recent Activity and Jobs Found Over Time.
 - Not present in this codebase: "paste a job link" (the agent only accepts title/location) and cover-letter generation (no UI or API). Documented instead of faking them.
+
+### Task 08 — Performance + A11y
+- Converted `public/images/dashboard-demo.png` (2.0 MB, 4788×2416) to `dashboard-demo.webp` (quality 80, 1.09 MB, same dimensions). `DashboardPreview` now offers `<source type="image/webp">` first and keeps the PNG as a second desktop source; mobile keeps the existing crop.
+- Contrast audit with computed styles at 390 and 1280: fixed two WCAG AA failures at 4.38:1 → ProductLine eyebrow now uses `text-accent-dark` and the "Start for free" CTA uses `bg-accent-dark` (both 5.31:1). Remaining landing text is ≥ 4.52:1.
+- Heading outline verified: one h1 (hero), then h2 per section with h3s inside; no skipped levels.
+- Focus visible on all 10 (390px) / 13 (1280px) interactive elements, including the mobile menu toggle, via the global `:focus-visible` outline.
+- `npm run lint` 0 errors, `npx tsc --noEmit` clean, `npm run build:vinext` clean; `cf dev` returns 200 for `/`, `/terms`, `/login` and serves `dashboard-demo.webp` (200).
 
 ## Notes
 
